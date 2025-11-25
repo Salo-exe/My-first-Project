@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Noor Foundation - Islamic Charity</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#047857', // A deep, soothing green
+                        'secondary-gold': '#FBBF24', // A bright gold/amber for accents
+                        'dark-bg': '#1F2937', // Charcoal/Dark Navy
+                        'light-bg': '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern-fallback': "url('https://placehold.co/1600x800/059669/ffffff?text=Static+Fallback+Image')"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensuring smooth scroll and mobile-friendly typography */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for smooth menu appearance */
+        #mobile-menu {
+            transition: max-height 0.3s ease-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px; /* Large enough value to show all content */
+        }
+    </style>
+</head>
+<body class="bg-light-bg text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Title -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold text-primary-green">
+                        Al-Noor <span class="text-secondary-gold">Foundation</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center">
+                    <a href="#" class="text-gray-900 hover:text-primary-green px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Home</a>
+                    <a href="#about" class="text-gray-900 hover:text-primary-green px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">About</a>
+                    <a href="#services" class="text-gray-900 hover:text-primary-green px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Services</a>
+                    <a href="#donate" class="text-gray-900 hover:text-primary-green px-3 py-2 text-sm font-medium transition duration-150 ease-in-out font-bold text-secondary-gold">Donate</a>
+                    <a href="#members" class="text-gray-900 hover:text-primary-green px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Members</a>
+                    <a href="#contact" class="text-gray-900 hover:text-primary-green px-3 py-2 text-sm font-medium transition duration-150 ease-in-out">Contact</a>
+                    <a href="#donate" class="bg-primary-green text-white rounded-full px-4 py-2 text-sm font-medium hover:bg-green-700 transition duration-150 ease-in-out">Give Now</a>
+                </div>
+                
+                <!-- Mobile Menu Icon (Hamburger) -->
+                <button id="mobile-menu-button" class="sm:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-green">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Content (Hidden by default, toggled by JS) -->
+        <!-- Note: We use a custom 'max-height' CSS transition for a smoother slide-down effect -->
+        <div id="mobile-menu" class="sm:hidden bg-white shadow-lg border-t border-gray-100">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-primary-green hover:text-white rounded-md">Home</a>
+                <a href="#about" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-primary-green hover:text-white rounded-md">About</a>
+                <a href="#services" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-primary-green hover:text-white rounded-md">Services</a>
+                <a href="#donate" class="block px-4 py-2 text-base font-bold text-secondary-gold hover:bg-primary-green hover:text-white rounded-md">Donate</a>
+                <a href="#members" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-primary-green hover:text-white rounded-md">Members</a>
+                <a href="#contact" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-primary-green hover:text-white rounded-md">Contact</a>
+                <a href="#donate" class="block mx-4 mt-2 bg-primary-green text-white text-center rounded-md px-3 py-2 text-base font-medium hover:bg-green-700">Give Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section - Full Viewport Height with Video Background -->
+    <header class="relative bg-dark-bg h-screen flex items-center justify-center overflow-hidden">
+        
+        <!-- Video Background Container (z-0) -->
+        <div class="absolute inset-0 z-0">
+            <!-- 
+                VIDEO PLACEHOLDER: 
+                1. Ensure your video is muted and set to autoplay and loop.
+                2. Replace the 'src' below with the URL path to your video file (e.g., .mp4, .webm). 
+            -->
+            <video autoplay loop muted class="w-full h-full object-cover">
+                <source src="the kaabs.mp4" type="video/mp4" onerror="this.closest('div').style.backgroundImage='url(https://placehold.co/1600x800/059669/ffffff?text=Video+Loading+Error+Fallback)'; this.style.display='none';">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- Dark Overlay (z-10) for text contrast -->
+        <div class="absolute inset-0 bg-dark-bg opacity-50 z-10"></div>
+        
+        <!-- Overlay Content (z-20) -->
+        <div class="relative z-20 text-center px-4">
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white mb-4 leading-tight shadow-lg">
+                Where Compassion Meets <span class="text-secondary-gold">Action</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-200 mb-8 font-light">
+                Serving Humanity with Mercy and Dedication.
+            </p>
+            <a href="#donate" class="inline-block bg-secondary-gold text-dark-bg font-bold py-3 px-8 rounded-full shadow-lg hover:bg-yellow-400 transform transition duration-300 hover:scale-105">
+                Support Our Work Today
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <!-- 2. About Section -->
+        <section id="about" class="mb-20">
+            <h2 class="text-4xl font-extrabold text-center text-primary-green mb-10">
+                Our Mission & Values
+            </h2>
+            <div class="bg-white p-8 rounded-xl shadow-2xl border-t-4 border-primary-green">
+                <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                    Al-Noor Foundation was established on the core principles of Islamic philanthropy: *Zakat, Sadaqah, and Ihsan (excellence)*. We are dedicated to providing sustainable relief and development programs to the world's most vulnerable communities, focusing on education, clean water access, and healthcare.
+                </p>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="p-4 bg-light-bg rounded-lg shadow-inner">
+                        <span class="text-secondary-gold text-3xl mb-2 block">
+                            &#x2728; <!-- Star Icon -->
+                        </span>
+                        <h3 class="font-bold text-xl text-dark-bg mb-1">Integrity</h3>
+                        <p class="text-sm text-gray-500">Transparent operations and financial accountability.</p>
+                    </div>
+                    <div class="p-4 bg-light-bg rounded-lg shadow-inner">
+                        <span class="text-secondary-gold text-3xl mb-2 block">
+                            &#x2764; <!-- Heart Icon -->
+                        </span>
+                        <h3 class="font-bold text-xl text-dark-bg mb-1">Compassion</h3>
+                        <p class="text-sm text-gray-500">Treating all beneficiaries with dignity and respect.</p>
+                    </div>
+                    <div class="p-4 bg-light-bg rounded-lg shadow-inner">
+                        <span class="text-secondary-gold text-3xl mb-2 block">
+                            &#x2692; <!-- Hammer and Wrench Icon -->
+                        </span>
+                        <h3 class="font-bold text-xl text-dark-bg mb-1">Sustainability</h3>
+                        <p class="text-sm text-gray-500">Implementing long-term solutions, not just short-term fixes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Section -->
+        <section id="services" class="mb-20">
+            <h2 class="text-4xl font-extrabold text-center text-primary-green mb-10">
+                What We Do
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1: Education -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="p-6">
+                        <div class="text-5xl text-primary-green mb-4">📚</div>
+                        <h3 class="text-2xl font-bold text-dark-bg mb-3">Orphan & Education Sponsorship</h3>
+                        <p class="text-gray-600">
+                            Providing vulnerable children with access to quality schooling, books, and mentorship programs to secure a brighter future.
+                        </p>
+                    </div>
+                </div>
+                <!-- Service 2: Water -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="p-6">
+                        <div class="text-5xl text-primary-green mb-4">💧</div>
+                        <h3 class="text-2xl font-bold text-dark-bg mb-3">Clean Water Projects</h3>
+                        <p class="text-gray-600">
+                            Drilling water wells and establishing sustainable water purification systems in drought-affected areas globally.
+                        </p>
+                    </div>
+                </div>
+                <!-- Service 3: Healthcare -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="p-6">
+                        <div class="text-5xl text-primary-green mb-4">⚕</div>
+                        <h3 class="text-2xl font-bold text-dark-bg mb-3">Medical Aid & Clinics</h3>
+                        <p class="text-gray-600">
+                            Funding mobile medical units and supporting community clinics to deliver essential healthcare services where they are needed most.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. Donation Section -->
+        <section id="donate" class="mb-20 bg-secondary-gold p-10 rounded-xl shadow-2xl">
+            <h2 class="text-4xl font-extrabold text-center text-dark-bg mb-4">
+                Make a Difference Today
+            </h2>
+            <p class="text-xl text-center text-dark-bg mb-8">
+                Your donation is Sadaqah Jariyah—an ongoing charity.
+            </p>
+            <div class="max-w-3xl mx-auto">
+                <div class="flex flex-wrap justify-center gap-4 mb-6">
+                    <button class="bg-white text-dark-bg font-bold py-3 px-6 rounded-lg shadow-md hover:bg-gray-100 transition duration-150 transform hover:scale-105">$25</button>
+                    <button class="bg-white text-dark-bg font-bold py-3 px-6 rounded-lg shadow-md hover:bg-gray-100 transition duration-150 transform hover:scale-105">$50</button>
+                    <button class="bg-white text-dark-bg font-bold py-3 px-6 rounded-lg shadow-md hover:bg-gray-100 transition duration-150 transform hover:scale-105">$100</button>
+                    <button class="bg-white text-dark-bg font-bold py-3 px-6 rounded-lg shadow-md hover:bg-gray-100 transition duration-150 transform hover:scale-105">$250</button>
+                </div>
+                
+                <div class="flex items-center space-x-4 mb-6">
+                    <label for="custom-amount" class="text-lg font-semibold text-dark-bg whitespace-nowrap">Other Amount ($)</label>
+                    <input type="number" id="custom-amount" placeholder="e.g. 500" min="5" class="w-full px-4 py-3 border border-gray-300 rounded-md shadow-inner focus:ring-primary-green focus:border-primary-green">
+                </div>
+                
+                <button class="w-full inline-flex justify-center py-4 px-6 border border-transparent rounded-md shadow-lg text-xl font-bold text-white bg-primary-green hover:bg-green-700 transition duration-150 ease-in-out transform hover:scale-[1.01]">
+                    <span class="mr-2">🤲</span> Donate Now
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. Founding Members Section - All Male Names/Titles -->
+        <section id="members" class="mb-20 bg-primary-green p-10 rounded-xl shadow-2xl">
+            <h2 class="text-4xl font-extrabold text-center text-white mb-10">
+                Founding Members
+            </h2>
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Member 1: Dr. Ahmad Z. -->
+                <div class="bg-white p-6 rounded-lg text-center shadow-lg">
+                    <!-- === MEMBER IMAGE PLACEHOLDER: Replace this URL with the Chairman's image === -->
+                    <img class="w-24 h-24 rounded-full mx-auto mb-4 object-cover" src="salman.jpg" alt="Member 1">
+                    <h3 class="text-xl font-bold text-dark-bg">Dr. Ahmad Z.</h3>
+                    <p class="text-primary-green text-sm">Chairman & Visionary</p>
+                </div>
+                <!-- Member 2: Br. Tariq M. -->
+                <div class="bg-white p-6 rounded-lg text-center shadow-lg">
+                    <!-- === MEMBER IMAGE PLACEHOLDER: Replace this URL with the Head of Programs' image === -->
+                    <img class="w-24 h-24 rounded-full mx-auto mb-4 object-cover" src="salman 2.jpg" alt="Member 2">
+                    <h3 class="text-xl font-bold text-dark-bg">Br. Tariq M.</h3>
+                    <p class="text-primary-green text-sm">Head of Programs</p>
+                </div>
+                <!-- Member 3: Br. Omar K. -->
+                <div class="bg-white p-6 rounded-lg text-center shadow-lg">
+                    <!-- === MEMBER IMAGE PLACEHOLDER: Replace this URL with the Treasurer's image === -->
+                    <img class="w-24 h-24 rounded-full mx-auto mb-4 object-cover" src="salman 3.jpg" alt="Member 3">
+                    <h3 class="text-xl font-bold text-dark-bg">Br. Omar K.</h3>
+                    <p class="text-primary-green text-sm">Treasurer</p>
+                </div>
+                <!-- Member 4: Dr. Samir A. -->
+                <div class="bg-white p-6 rounded-lg text-center shadow-lg">
+                    <!-- === MEMBER IMAGE PLACEHOLDER: Replace this URL with the Community Outreach's image === -->
+                    <img class="w-24 h-24 rounded-full mx-auto mb-4 object-cover" src="person 1.jpg" alt="Member 4">
+                    <h3 class="text-xl font-bold text-dark-bg">Dr. Samir A.</h3>
+                    <p class="text-primary-green text-sm">Community Outreach Lead</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact">
+            <h2 class="text-4xl font-extrabold text-center text-primary-green mb-10">
+                Get In Touch
+            </h2>
+            <div class="grid md:grid-cols-2 gap-10 bg-white p-8 rounded-xl shadow-2xl">
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-2xl font-bold text-dark-bg mb-4">Send Us a Message</h3>
+                    <form action="#" method="POST" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="name" name="name" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-primary-green focus:border-primary-green">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-primary-green focus:border-primary-green">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700">Message / Inquiry</label>
+                            <textarea id="message" name="message" rows="4" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-primary-green focus:border-primary-green"></textarea>
+                        </div>
+                        <button type="submit" class="w-full inline-flex justify-center py-3 px-6 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-primary-green hover:bg-green-700 transition duration-150 ease-in-out">
+                            Submit Inquiry
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-6 text-gray-600">
+                    <h3 class="text-2xl font-bold text-dark-bg mb-4">Our Details</h3>
+                    <p class="flex items-start">
+                        <span class="text-2xl text-secondary-gold mr-3">📍</span>
+                        <strong>Address:</strong> 123 Mercy Lane, Suite 400, Global City, GC 10001
+                    </p>
+                    <p class="flex items-center">
+                        <span class="text-2xl text-secondary-gold mr-3">📞</span>
+                        <strong>Phone:</strong> +1 (555) 123-4567
+                    </p>
+                    <p class="flex items-center">
+                        <span class="text-2xl text-secondary-gold mr-3">📧</span>
+                        <strong>Email:</strong> info@alnoorcharity.org
+                    </p>
+                    <div class="pt-4">
+                        <h4 class="text-xl font-semibold text-dark-bg mb-2">Office Hours:</h4>
+                        <p>Mon - Fri: 9:00 AM - 5:00 PM (Local Time)</p>
+                        <p>Closed on weekends and public holidays.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-bg text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="text-lg font-semibold mb-2">Al-Noor Foundation</p>
+            <p class="text-sm text-gray-400">&copy; 2024. All Rights Reserved. | Serving humanity with Islamic values.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="text-gray-400 hover:text-secondary-gold transition duration-150 ease-in-out">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-secondary-gold transition duration-150 ease-in-out">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+
+            if (button && menu) {
+                // Function to close the menu
+                const closeMenu = () => {
+                    menu.classList.remove('open');
+                };
+
+                // Toggle the menu visibility on button click/tap
+                button.addEventListener('click', () => {
+                    menu.classList.toggle('open');
+                });
+                
+                // Close the menu when any link inside it is clicked (for better UX)
+                const menuLinks = menu.querySelectorAll('a');
+                menuLinks.forEach(link => {
+                    link.addEventListener('click', closeMenu);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
